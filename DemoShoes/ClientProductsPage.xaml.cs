@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace DemoShoes
+{
+    public partial class ClientProductsPage : Page
+    {
+        public ClientProductsPage()
+        {
+            InitializeComponent();
+            LoadProducts();
+        }
+
+        private void LoadProducts()
+        {
+            try
+            {
+                List<Products> products = Core.Context.Products.ToList();
+                List<ProductDisplayItem> items = products.Select(p => ProductDisplayItem.FromEntity(p)).ToList();
+                ProductsListView.ItemsSource = items;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка загрузки товаров: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    }
+}

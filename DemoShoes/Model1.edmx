@@ -1,0 +1,441 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище DEMOShoesModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Category" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="IDCategory" />
+            <PropertyRef Name="Category" />
+          </Key>
+          <Property Name="IDCategory" Type="int" Nullable="false" />
+          <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Manufacturer" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Manufacturer">
+          <Key>
+            <PropertyRef Name="IDManifacturer" />
+            <PropertyRef Name="Manifacturer" />
+          </Key>
+          <Property Name="IDManifacturer" Type="int" Nullable="false" />
+          <Property Name="Manifacturer" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6013: Первичный ключ в таблице или представлении "DEMOShoes.dbo.NameTovar" не определен, его не удалось вывести. Эта таблица или представление исключены. Чтобы использовать сущность, необходимо проверить схему, добавить правильные ключи и раскомментировать ее.
+        <EntityType Name="NameTovar">
+          <Property Name="IDNameTovar" Type="int" />
+          <Property Name="NameTovar" Type="nvarchar" MaxLength="50" />
+        </EntityType>-->
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Order" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="IDOrder" />
+            <PropertyRef Name="Artikyl" />
+            <PropertyRef Name="Count" />
+            <PropertyRef Name="DataOdrer" />
+            <PropertyRef Name="DataDelivery" />
+            <PropertyRef Name="Adress" />
+            <PropertyRef Name="Fio" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="IDOrder" Type="int" Nullable="false" />
+          <Property Name="Artikyl" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Count" Type="int" Nullable="false" />
+          <Property Name="DataOdrer" Type="date" Nullable="false" />
+          <Property Name="DataDelivery" Type="date" Nullable="false" />
+          <Property Name="Adress" Type="int" Nullable="false" />
+          <Property Name="Fio" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Role" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="IDrole" />
+            <PropertyRef Name="Role" />
+          </Key>
+          <Property Name="IDrole" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Size" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Size">
+          <Key>
+            <PropertyRef Name="IDSize" />
+            <PropertyRef Name="Size" />
+          </Key>
+          <Property Name="IDSize" Type="int" Nullable="false" />
+          <Property Name="Size" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Suploer" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Suploer">
+          <Key>
+            <PropertyRef Name="IDSuploer" />
+            <PropertyRef Name="Suploer" />
+          </Key>
+          <Property Name="IDSuploer" Type="int" Nullable="false" />
+          <Property Name="Suploer" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.Tovar" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Artikyl" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="IDSuploer" />
+            <PropertyRef Name="IDManufacturer" />
+            <PropertyRef Name="DCategory" />
+            <PropertyRef Name="Discont" />
+            <PropertyRef Name="IDSize" />
+          </Key>
+          <Property Name="Artikyl" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="int" Nullable="false" />
+          <Property Name="IDSuploer" Type="int" Nullable="false" />
+          <Property Name="IDManufacturer" Type="int" Nullable="false" />
+          <Property Name="DCategory" Type="int" Nullable="false" />
+          <Property Name="Discont" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IDSize" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" />
+          <Property Name="Photo" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "DEMOShoes.dbo.User" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="IDRole" />
+            <PropertyRef Name="FIO" />
+            <PropertyRef Name="Login" />
+            <PropertyRef Name="Password" />
+          </Key>
+          <Property Name="IDRole" Type="int" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="Хранилище DEMOShoesModelContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Category" EntityType="Self.Category" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Category].[IDCategory] AS [IDCategory], 
+[Category].[Category] AS [Category]
+FROM [dbo].[Category] AS [Category]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Manufacturer].[IDManifacturer] AS [IDManifacturer], 
+[Manufacturer].[Manifacturer] AS [Manifacturer]
+FROM [dbo].[Manufacturer] AS [Manufacturer]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Order" EntityType="Self.Order" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Order].[IDOrder] AS [IDOrder], 
+[Order].[Artikyl] AS [Artikyl], 
+[Order].[Count] AS [Count], 
+[Order].[DataOdrer] AS [DataOdrer], 
+[Order].[DataDelivery] AS [DataDelivery], 
+[Order].[Adress] AS [Adress], 
+[Order].[Fio] AS [Fio], 
+[Order].[Code] AS [Code], 
+[Order].[Status] AS [Status]
+FROM [dbo].[Order] AS [Order]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Role" EntityType="Self.Role" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Role].[IDrole] AS [IDrole], 
+[Role].[Role] AS [Role]
+FROM [dbo].[Role] AS [Role]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Size" EntityType="Self.Size" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Size].[IDSize] AS [IDSize], 
+[Size].[Size] AS [Size]
+FROM [dbo].[Size] AS [Size]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Suploer" EntityType="Self.Suploer" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Suploer].[IDSuploer] AS [IDSuploer], 
+[Suploer].[Suploer] AS [Suploer]
+FROM [dbo].[Suploer] AS [Suploer]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[Tovar].[Artikyl] AS [Artikyl], 
+[Tovar].[Price] AS [Price], 
+[Tovar].[IDSuploer] AS [IDSuploer], 
+[Tovar].[IDManufacturer] AS [IDManufacturer], 
+[Tovar].[DCategory] AS [DCategory], 
+[Tovar].[Discont] AS [Discont], 
+[Tovar].[IDSize] AS [IDSize], 
+[Tovar].[Description] AS [Description], 
+[Tovar].[Photo] AS [Photo]
+FROM [dbo].[Tovar] AS [Tovar]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="User" EntityType="Self.User" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[User].[IDRole] AS [IDRole], 
+[User].[FIO] AS [FIO], 
+[User].[Login] AS [Login], 
+[User].[Password] AS [Password]
+FROM [dbo].[User] AS [User]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DEMOShoesModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="IDCategory" />
+            <PropertyRef Name="Category1" />
+          </Key>
+          <Property Name="IDCategory" Type="Int32" Nullable="false" />
+          <Property Name="Category1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Manufacturer">
+          <Key>
+            <PropertyRef Name="IDManifacturer" />
+            <PropertyRef Name="Manifacturer" />
+          </Key>
+          <Property Name="IDManifacturer" Type="Int32" Nullable="false" />
+          <Property Name="Manifacturer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="IDOrder" />
+            <PropertyRef Name="Artikyl" />
+            <PropertyRef Name="Count" />
+            <PropertyRef Name="DataOdrer" />
+            <PropertyRef Name="DataDelivery" />
+            <PropertyRef Name="Adress" />
+            <PropertyRef Name="Fio" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="IDOrder" Type="Int32" Nullable="false" />
+          <Property Name="Artikyl" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Count" Type="Int32" Nullable="false" />
+          <Property Name="DataOdrer" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DataDelivery" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Adress" Type="Int32" Nullable="false" />
+          <Property Name="Fio" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="IDrole" />
+            <PropertyRef Name="Role1" />
+          </Key>
+          <Property Name="IDrole" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Role1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Size">
+          <Key>
+            <PropertyRef Name="IDSize" />
+            <PropertyRef Name="Size1" />
+          </Key>
+          <Property Name="IDSize" Type="Int32" Nullable="false" />
+          <Property Name="Size1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Suploer">
+          <Key>
+            <PropertyRef Name="IDSuploer" />
+            <PropertyRef Name="Suploer1" />
+          </Key>
+          <Property Name="IDSuploer" Type="Int32" Nullable="false" />
+          <Property Name="Suploer1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Artikyl" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="IDSuploer" />
+            <PropertyRef Name="IDManufacturer" />
+            <PropertyRef Name="DCategory" />
+            <PropertyRef Name="Discont" />
+            <PropertyRef Name="IDSize" />
+          </Key>
+          <Property Name="Artikyl" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Int32" Nullable="false" />
+          <Property Name="IDSuploer" Type="Int32" Nullable="false" />
+          <Property Name="IDManufacturer" Type="Int32" Nullable="false" />
+          <Property Name="DCategory" Type="Int32" Nullable="false" />
+          <Property Name="Discont" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IDSize" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Photo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="IDRole" />
+            <PropertyRef Name="FIO" />
+            <PropertyRef Name="Login" />
+            <PropertyRef Name="Password" />
+          </Key>
+          <Property Name="IDRole" Type="Int32" Nullable="false" />
+          <Property Name="FIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="DEMOShoesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Category" EntityType="Self.Category" />
+          <EntitySet Name="Manufacturer" EntityType="Self.Manufacturer" />
+          <EntitySet Name="Order" EntityType="Self.Order" />
+          <EntitySet Name="Role" EntityType="Self.Role" />
+          <EntitySet Name="Size" EntityType="Self.Size" />
+          <EntitySet Name="Suploer" EntityType="Self.Suploer" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" />
+          <EntitySet Name="User" EntityType="Self.User" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище DEMOShoesModelContainer" CdmEntityContainer="DEMOShoesEntities">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="DEMOShoesModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Category">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Category">
+              <MappingFragment StoreEntitySet="Category">
+                <ScalarProperty Name="IDCategory" ColumnName="IDCategory" />
+                <ScalarProperty Name="Category1" ColumnName="Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturer">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Manufacturer">
+              <MappingFragment StoreEntitySet="Manufacturer">
+                <ScalarProperty Name="IDManifacturer" ColumnName="IDManifacturer" />
+                <ScalarProperty Name="Manifacturer" ColumnName="Manifacturer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Order">
+              <MappingFragment StoreEntitySet="Order">
+                <ScalarProperty Name="IDOrder" ColumnName="IDOrder" />
+                <ScalarProperty Name="Artikyl" ColumnName="Artikyl" />
+                <ScalarProperty Name="Count" ColumnName="Count" />
+                <ScalarProperty Name="DataOdrer" ColumnName="DataOdrer" />
+                <ScalarProperty Name="DataDelivery" ColumnName="DataDelivery" />
+                <ScalarProperty Name="Adress" ColumnName="Adress" />
+                <ScalarProperty Name="Fio" ColumnName="Fio" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="IDrole" ColumnName="IDrole" />
+                <ScalarProperty Name="Role1" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Size">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Size">
+              <MappingFragment StoreEntitySet="Size">
+                <ScalarProperty Name="IDSize" ColumnName="IDSize" />
+                <ScalarProperty Name="Size1" ColumnName="Size" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suploer">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Suploer">
+              <MappingFragment StoreEntitySet="Suploer">
+                <ScalarProperty Name="IDSuploer" ColumnName="IDSuploer" />
+                <ScalarProperty Name="Suploer1" ColumnName="Suploer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tovar">
+            <EntityTypeMapping TypeName="DEMOShoesModel.Tovar">
+              <MappingFragment StoreEntitySet="Tovar">
+                <ScalarProperty Name="Artikyl" ColumnName="Artikyl" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="IDSuploer" ColumnName="IDSuploer" />
+                <ScalarProperty Name="IDManufacturer" ColumnName="IDManufacturer" />
+                <ScalarProperty Name="DCategory" ColumnName="DCategory" />
+                <ScalarProperty Name="Discont" ColumnName="Discont" />
+                <ScalarProperty Name="IDSize" ColumnName="IDSize" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User">
+            <EntityTypeMapping TypeName="DEMOShoesModel.User">
+              <MappingFragment StoreEntitySet="User">
+                <ScalarProperty Name="IDRole" ColumnName="IDRole" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
