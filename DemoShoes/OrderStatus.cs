@@ -12,11 +12,16 @@ namespace DemoShoes
     using System;
     using System.Collections.Generic;
     
-    public partial class User
+    public partial class OrderStatus
     {
-        public int IDRole { get; set; }
-        public string FIO { get; set; }
-        public string Login { get; set; }
-        public string Password { get; set; }
+        public OrderStatus()
+        {
+            this.Order = new HashSet<Order>();
+        }
+    
+        public int ID { get; set; }
+        public string StatusName { get; set; }
+    
+        public virtual ICollection<Order> Order { get; set; }
     }
 }

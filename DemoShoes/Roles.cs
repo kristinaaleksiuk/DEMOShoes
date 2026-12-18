@@ -12,9 +12,16 @@ namespace DemoShoes
     using System;
     using System.Collections.Generic;
     
-    public partial class Role
+    public partial class Roles
     {
-        public int IDrole { get; set; }
-        public string Role1 { get; set; }
+        public Roles()
+        {
+            this.Users = new HashSet<Users>();
+        }
+    
+        public int ID { get; set; }
+        public string RoleName { get; set; }
+    
+        public virtual ICollection<Users> Users { get; set; }
     }
 }

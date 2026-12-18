@@ -27,8 +27,8 @@ namespace DemoShoes
         {
             try
             {
-                List<Products> products = Core.Context.Products.ToList();
-                List<ProductDisplayItem> items = products.Select(p => ProductDisplayItem.FromEntity(p)).ToList();
+                List<Product> Products = Core.Context.Product.ToList();
+                List<ProductDisplayItem> items = Products.Select(p => ProductDisplayItem.FromEntity(p)).ToList();
                 ProductsListView.ItemsSource = items;
             }
             catch (Exception ex)

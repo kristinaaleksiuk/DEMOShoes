@@ -13,10 +13,10 @@ namespace DemoShoes
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class DEMOShoesEntities : DbContext
+    public partial class DBshoesEntities : DbContext
     {
-        public DEMOShoesEntities()
-            : base("name=DEMOShoesEntities")
+        public DBshoesEntities()
+            : base("name=DBshoesEntities")
         {
         }
     
@@ -25,14 +25,16 @@ namespace DemoShoes
             throw new UnintentionalCodeFirstException();
         }
     
-        public DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public DbSet<Category> Category { get; set; }
-        public DbSet<Manufacturer> Manufacturer { get; set; }
+        public DbSet<Manufactures> Manufactures { get; set; }
         public DbSet<Order> Order { get; set; }
-        public DbSet<Role> Role { get; set; }
-        public DbSet<Size> Size { get; set; }
-        public DbSet<Suploer> Suploer { get; set; }
-        public DbSet<Tovar> Tovar { get; set; }
-        public DbSet<User> User { get; set; }
+        public DbSet<OrderProduct> OrderProduct { get; set; }
+        public DbSet<OrderStatus> OrderStatus { get; set; }
+        public DbSet<Product> Product { get; set; }
+        public DbSet<ProductCategory> ProductCategory { get; set; }
+        public DbSet<PunktVidachi> PunktVidachi { get; set; }
+        public DbSet<Roles> Roles { get; set; }
+        public DbSet<Supliers> Supliers { get; set; }
+        public DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public DbSet<Users> Users { get; set; }
     }
 }

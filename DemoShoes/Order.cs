@@ -14,14 +14,22 @@ namespace DemoShoes
     
     public partial class Order
     {
-        public int IDOrder { get; set; }
-        public string Artikyl { get; set; }
-        public int Count { get; set; }
-        public System.DateTime DataOdrer { get; set; }
-        public System.DateTime DataDelivery { get; set; }
-        public int Adress { get; set; }
-        public string Fio { get; set; }
+        public Order()
+        {
+            this.OrderProduct = new HashSet<OrderProduct>();
+        }
+    
+        public int ID { get; set; }
+        public System.DateTime DateOrder { get; set; }
+        public System.DateTime DateDelivery { get; set; }
+        public int PunktVidachiID { get; set; }
+        public int UserID { get; set; }
         public int Code { get; set; }
-        public string Status { get; set; }
+        public int OrderStatusID { get; set; }
+    
+        public virtual OrderStatus OrderStatus { get; set; }
+        public virtual PunktVidachi PunktVidachi { get; set; }
+        public virtual Users Users { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }
 }

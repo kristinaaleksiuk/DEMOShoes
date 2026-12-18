@@ -12,16 +12,16 @@ namespace DemoShoes
     using System;
     using System.Collections.Generic;
     
-    public partial class Tovar
+    public partial class Supliers
     {
-        public string Artikyl { get; set; }
-        public int Price { get; set; }
-        public int IDSuploer { get; set; }
-        public int IDManufacturer { get; set; }
-        public int DCategory { get; set; }
-        public decimal Discont { get; set; }
-        public int IDSize { get; set; }
-        public string Description { get; set; }
-        public string Photo { get; set; }
+        public Supliers()
+        {
+            this.Product = new HashSet<Product>();
+        }
+    
+        public int ID { get; set; }
+        public string Name { get; set; }
+    
+        public virtual ICollection<Product> Product { get; set; }
     }
 }

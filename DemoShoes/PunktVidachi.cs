@@ -12,9 +12,19 @@ namespace DemoShoes
     using System;
     using System.Collections.Generic;
     
-    public partial class Manufacturer
+    public partial class PunktVidachi
     {
-        public int IDManifacturer { get; set; }
-        public string Manifacturer { get; set; }
+        public PunktVidachi()
+        {
+            this.Order = new HashSet<Order>();
+        }
+    
+        public int ID { get; set; }
+        public double Index { get; set; }
+        public string City { get; set; }
+        public string street { get; set; }
+        public Nullable<int> build { get; set; }
+    
+        public virtual ICollection<Order> Order { get; set; }
     }
 }

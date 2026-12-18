@@ -12,9 +12,16 @@ namespace DemoShoes
     using System;
     using System.Collections.Generic;
     
-    public partial class Size
+    public partial class Manufactures
     {
-        public int IDSize { get; set; }
-        public string Size1 { get; set; }
+        public Manufactures()
+        {
+            this.Product = new HashSet<Product>();
+        }
+    
+        public int ID { get; set; }
+        public string Name { get; set; }
+    
+        public virtual ICollection<Product> Product { get; set; }
     }
 }
