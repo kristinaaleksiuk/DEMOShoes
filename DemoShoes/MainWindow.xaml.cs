@@ -43,8 +43,8 @@ namespace DemoShoes
                 UserSessionPanel.Visibility = Visibility.Visible;
                 if (Core.CurrentUser != null)
                 {
-                    string middleName = Core.CurrentUser.MiddleName ?? string.Empty;
-                    string fullName = Core.CurrentUser.LastName + " " + Core.CurrentUser.FirstName + " " + middleName;
+                    string middleName = Core.CurrentUser.Famil ?? string.Empty;
+                    string fullName = Core.CurrentUser.Name + " " + Core.CurrentUser.Name + " " + middleName;
                     UserFullNameTextBlock.Text = fullName.Trim();
                 }
                 else

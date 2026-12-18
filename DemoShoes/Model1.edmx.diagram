@@ -4,14 +4,14 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="5e97f144acdf4ad7b1a39f7f5124353c" Name="Diagram1" ZoomLevel="39">
+      <Diagram DiagramId="5e97f144acdf4ad7b1a39f7f5124353c" Name="Diagram1" ZoomLevel="65">
         <EntityTypeShape EntityType="DBshoesModel.Manufactures" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DBshoesModel.Order" Width="1.5" PointX="10.75" PointY="7.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="DBshoesModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBshoesModel.OrderProduct" Width="1.5" PointX="8.625" PointY="4.5" IsExpanded="true" />
         <EntityTypeShape EntityType="DBshoesModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="DBshoesModel.Product" Width="1.5" PointX="3.375" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBshoesModel.Product" Width="1.5" PointX="3.375" PointY="5.125" IsExpanded="true" />
         <EntityTypeShape EntityType="DBshoesModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="DBshoesModel.PunktVidachi" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBshoesModel.PunktVidachi" Width="1.5" PointX="8.625" PointY="11" IsExpanded="true" />
         <EntityTypeShape EntityType="DBshoesModel.Roles" Width="1.5" PointX="12.5" PointY="11.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DBshoesModel.Supliers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="false" />
         <EntityTypeShape EntityType="DBshoesModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
